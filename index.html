@@ -25,10 +25,9 @@
 
     *{ box-sizing:border-box; }
     html, body{ height:100%; }
-
     body{
       margin:0;
-      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+      font-family: "Baloo 2", "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
       color: var(--ink);
       background:
         radial-gradient(1200px 800px at 20% 10%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
@@ -41,211 +40,912 @@
       min-height:100vh;
       display:flex;
       flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
       padding: clamp(14px, 2.4vw, 26px);
       gap: 14px;
     }
 
-    /* ---------- TOPBAR ---------- */
-
     .topbar{
       width:min(1100px, 100%);
-      margin:0 auto;
       display:flex;
-      justify-content:space-between;
       align-items:center;
-      gap:10px;
-      padding:12px 14px;
+      justify-content:space-between;
+      gap: 10px;
+      padding: 12px 14px;
       background: linear-gradient(180deg, var(--glass), var(--glass2));
-      border-radius:22px;
-      box-shadow:var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      position:relative;
+      overflow:hidden;
+    }
+    .topbar::before{
+      content:"";
+      position:absolute;
+      inset:-40px;
+      background: radial-gradient(circle at 15% 35%, rgba(255,77,109,.18), rgba(255,255,255,0) 55%),
+                  radial-gradient(circle at 80% 20%, rgba(77,124,255,.16), rgba(255,255,255,0) 55%),
+                  radial-gradient(circle at 70% 90%, rgba(45,212,191,.14), rgba(255,255,255,0) 55%);
+      filter: blur(2px);
+      z-index:0;
     }
 
     .brand{
       display:flex;
-      gap:12px;
       align-items:center;
+      gap: 12px;
+      z-index:1;
     }
 
     .logo{
-      width:60px;
-      height:60px;
-      border-radius:16px;
-      background:#fff;
+      width: clamp(46px, 6vw, 64px);
+      height: clamp(46px, 6vw, 64px);
+      border-radius: 16px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 10px 22px rgba(0,0,0,.12);
       display:grid;
       place-items:center;
+      overflow:hidden;
+    }
+    .logo img{
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
+      display:block;
     }
 
-    .logo img{ width:90%; height:90%; object-fit:contain; }
-
+    .title{
+      line-height:1.03;
+    }
     .title h1{
       margin:0;
+      font-weight: 800;
+      letter-spacing:.2px;
       font-size: clamp(22px, 3vw, 34px);
+      text-shadow: 0 2px 0 rgba(255,255,255,.65);
     }
-
     .title .sub{
-      font-family:Nunito;
-      font-weight:800;
-      font-size:14px;
+      margin-top: 2px;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(12px, 1.35vw, 14px);
+      opacity:.85;
     }
 
     .stats{
       display:flex;
-      gap:10px;
+      align-items:center;
+      gap: 10px;
+      z-index:1;
       flex-wrap:wrap;
+      justify-content:flex-end;
     }
 
     .pill{
-      padding:10px 14px;
-      border-radius:999px;
-      background:#fff;
-      font-family:Nunito;
-      font-weight:900;
-      box-shadow:var(--shadow-soft);
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: 0 10px 22px rgba(0,0,0,.10);
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing:.2px;
+      user-select:none;
     }
 
     .btn{
       border:none;
-      border-radius:16px;
-      padding:10px 14px;
-      font-family:Baloo 2;
-      font-weight:800;
       cursor:pointer;
-      box-shadow:var(--shadow-soft);
+      user-select:none;
+      font-family: "Baloo 2", system-ui, sans-serif;
+      font-weight: 800;
+      letter-spacing:.2px;
+      border-radius: 16px;
+      padding: 11px 14px;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      box-shadow: 0 14px 28px rgba(0,0,0,.14);
+      transform: translateZ(0);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    .btn:active{ transform: translateY(2px) scale(.99); }
+
+    .btn-primary{
+      color:#122;
+      background: linear-gradient(135deg, var(--gold), #ffea7b);
+      border: 2px solid rgba(0,0,0,.06);
     }
 
     .btn-secondary{
+      color: white;
       background: linear-gradient(135deg, var(--accent2), #7b61ff);
-      color:white;
+      border: 2px solid rgba(255,255,255,.35);
     }
-
-    /* ---------- BOARD ---------- */
 
     .board-wrap{
       width:min(1100px, 100%);
-      margin:0 auto;
       background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.62));
-      border-radius:26px;
-      box-shadow:var(--shadow);
-      padding: clamp(8px, 1.4vw, 14px);
+      border: 1px solid rgba(255,255,255,.62);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: clamp(12px, 2.2vw, 22px);
+      position:relative;
+      overflow:hidden;
+    }
 
-      /* ✅ ВАЖНОЕ ИСПРАВЛЕНИЕ */
-      flex:1;
-      min-height:0;
-
-      display:flex;
-      align-items:center;
-      justify-content:center;
+    .board-wrap::before{
+      content:"";
+      position:absolute;
+      inset:-80px;
+      background:
+        radial-gradient(circle at 10% 30%, rgba(255,77,109,.14), rgba(255,255,255,0) 55%),
+        radial-gradient(circle at 90% 20%, rgba(77,124,255,.12), rgba(255,255,255,0) 55%),
+        radial-gradient(circle at 60% 95%, rgba(45,212,191,.10), rgba(255,255,255,0) 55%);
+      z-index:0;
     }
 
     .board{
-      width:100%;
-      height:100%;
+      position:relative;
+      z-index:1;
       display:grid;
-      grid-template-columns:repeat(4,1fr);
-      gap: clamp(6px, 1vw, 10px);
+      gap: clamp(10px, 1.6vw, 14px);
+      grid-template-columns: repeat(4, 1fr);
     }
 
-    @media (max-width:720px){
-      .board{ grid-template-columns:repeat(3,1fr); }
+    /* Responsive grid */
+    @media (max-width: 980px){
+      .board{ grid-template-columns: repeat(4, 1fr); }
     }
-    @media (max-width:420px){
-      .board{ grid-template-columns:repeat(2,1fr); }
+    @media (max-width: 720px){
+      .topbar{ flex-direction:column; align-items:stretch; }
+      .stats{ justify-content:space-between; }
+      .board{ grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 420px){
+      .board{ grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* ---------- CARD ---------- */
-
+    /* Card */
     .card{
-      aspect-ratio:1/1;
-      perspective:900px;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--card-radius);
+      position:relative;
+      perspective: 900px;
       cursor:pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,.12));
     }
 
     .card-inner{
-      position:relative;
-      width:100%;
-      height:100%;
-      transform-style:preserve-3d;
-      transition:transform .45s;
+      position:absolute;
+      inset:0;
+      border-radius: var(--card-radius);
+      transform-style: preserve-3d;
+      transition: transform .45s cubic-bezier(.2,.8,.2,1);
     }
 
-    .card.flipped .card-inner{
-      transform:rotateY(180deg);
-    }
+    .card.flipped .card-inner{ transform: rotateY(180deg); }
 
     .card-face{
       position:absolute;
       inset:0;
-      border-radius:18px;
+      border-radius: var(--card-radius);
       backface-visibility:hidden;
+      overflow:hidden;
       display:grid;
       place-items:center;
-    }
-
-    .back{
-      background:linear-gradient(135deg,#ff4d6d,#4d7cff);
-    }
-
-    .back span{
-      font-size:40px;
+      border: 2px solid rgba(255,255,255,.7);
     }
 
     .front{
-      transform:rotateY(180deg);
-      background:#fff;
+      transform: rotateY(180deg);
+      background: rgba(255,255,255,.55);
     }
 
     .front img{
-      width:80%;
-      height:80%;
-      object-fit:contain;
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.10));
+      transform: translateZ(0);
+      animation: popIn .35s ease;
+    }
+
+    @keyframes popIn{
+      from{ transform: scale(.92); opacity:.2; }
+      to{ transform: scale(1); opacity:1; }
+    }
+
+    .back{
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.85), rgba(255,255,255,.35) 55%),
+        linear-gradient(135deg, rgba(255,77,109,.95), rgba(77,124,255,.9));
+    }
+
+    .back .badge{
+      width: 70%;
+      height: 70%;
+      border-radius: 22px;
+      background: rgba(255,255,255,.25);
+      border: 2px dashed rgba(255,255,255,.55);
+      display:grid;
+      place-items:center;
+      transform: rotate(-6deg);
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.05);
+    }
+
+    .back .badge span{
+      font-size: clamp(28px, 4vw, 44px);
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.18));
+    }
+
+    .card.matched{
+      cursor:default;
+      filter: drop-shadow(0 14px 26px rgba(255,77,109,.18));
+    }
+
+    .card.matched .card-face{
+      border-color: rgba(255,207,74,.95);
+      box-shadow: 0 0 0 3px rgba(255,207,74,.35) inset;
+    }
+
+    /* Overlay for question */
+    .overlay{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(10, 16, 28, .45);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+    }
+    .overlay.show{ display:flex; }
+
+    .modal{
+      width: min(720px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.80));
+      border: 1px solid rgba(255,255,255,.65);
+      border-radius: 26px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.28);
+      overflow:hidden;
+      position:relative;
+      transform-origin: center;
+      animation: modalIn .18s ease;
+    }
+
+    @keyframes modalIn{ from{ transform: scale(.97); opacity:.2; } to{ transform: scale(1); opacity:1; } }
+
+    .modal-head{
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(255,77,109,.18), rgba(77,124,255,.14));
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+
+    .modal-head .label{
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 1000;
+      letter-spacing:.2px;
+      font-size: 14px;
+      opacity:.85;
+    }
+
+    .xbtn{
+      border:none;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(0,0,0,.08);
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-size: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,.10);
+      transition: transform .12s ease;
+    }
+    .xbtn:active{ transform: translateY(2px); }
+
+    .modal-body{
+      padding: 16px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 14px;
+      align-items:center;
+    }
+
+    @media (max-width: 620px){
+      .modal-body{ grid-template-columns: 1fr; }
+    }
+
+    .bigpic{
+      background: rgba(255,255,255,.55);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 22px;
+      box-shadow: 0 18px 30px rgba(0,0,0,.10);
+      display:grid;
+      place-items:center;
+      padding: 16px;
+      min-height: 220px;
+      position:relative;
+      overflow:hidden;
+    }
+    .bigpic::before{
+      content:"";
+      position:absolute;
+      inset:-60px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,77,109,.18), rgba(255,255,255,0) 60%),
+        radial-gradient(circle at 80% 70%, rgba(77,124,255,.16), rgba(255,255,255,0) 60%);
+    }
+    .bigpic img{
+      width: min(240px, 70vw);
+      height: min(240px, 70vw);
+      object-fit: contain;
+      position:relative;
+      z-index:1;
+      filter: drop-shadow(0 14px 14px rgba(0,0,0,.16));
+      animation: floaty 1.8s ease-in-out infinite;
+    }
+
+    @keyframes floaty{
+      0%,100%{ transform: translateY(0px) rotate(-1deg); }
+      50%{ transform: translateY(-8px) rotate(1deg); }
+    }
+
+    .question{
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      align-items:stretch;
+    }
+
+    .qtext{
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 22px;
+      padding: 14px 14px;
+      box-shadow: 0 14px 22px rgba(0,0,0,.10);
+    }
+
+    .qtext .line1{
+      font-weight: 900;
+      font-size: clamp(18px, 2.6vw, 22px);
+    }
+    .qtext .line2{
+      margin-top: 4px;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900;
+      font-size: clamp(16px, 2.3vw, 20px);
+      color: rgba(31,42,68,.86);
+    }
+
+    .answers{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .imgbtn{
+      border:none;
+      cursor:pointer;
+      border-radius: 22px;
+      padding: 0;
+      background: transparent;
+      box-shadow: 0 18px 30px rgba(0,0,0,.18);
+      overflow:hidden;
+      transition: transform .12s ease;
+      width: min(220px, 42vw);
+      max-width: 240px;
+      aspect-ratio: 16 / 9;
+    }
+    .imgbtn:active{ transform: translateY(2px) scale(.99); }
+    .imgbtn img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    /* Final screen */
+    .finish{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(10, 16, 28, .55);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+    }
+    .finish.show{ display:flex; }
+
+    .finish-card{
+      width: min(720px, 100%);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      border: 1px solid rgba(255,255,255,.65);
+      box-shadow: 0 30px 90px rgba(0,0,0,.30);
+      padding: 18px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+      animation: modalIn .18s ease;
+    }
+
+    .finish-card::before{
+      content:"";
+      position:absolute;
+      inset:-90px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,77,109,.20), rgba(255,255,255,0) 60%),
+        radial-gradient(circle at 70% 20%, rgba(77,124,255,.18), rgba(255,255,255,0) 60%),
+        radial-gradient(circle at 60% 90%, rgba(45,212,191,.16), rgba(255,255,255,0) 60%);
+    }
+
+    .finish-card h2{
+      position:relative;
+      margin: 10px 0 6px;
+      font-weight: 1000;
+      font-size: clamp(30px, 5vw, 46px);
+      text-shadow: 0 2px 0 rgba(255,255,255,.65);
+    }
+
+    .finish-card p{
+      position:relative;
+      margin: 0 0 14px;
+      font-family: "Nunito", system-ui, sans-serif;
+      font-weight: 900;
+      font-size: clamp(14px, 2vw, 18px);
+      opacity:.88;
+    }
+
+    .finish-actions{
+      position:relative;
+      display:flex;
+      justify-content:center;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    /* Confetti canvas */
+    #confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index: 55;
+      display:none;
+    }
+
+    /* Small footer note */
+    .foot{
+      width:min(1100px, 100%);
+      text-align:center;
+      font-family:"Nunito", system-ui, sans-serif;
+      font-weight:900;
+      opacity:.75;
+      font-size: 13px;
+      padding-bottom: 6px;
+    }
+
+    /* Accessibility focus */
+    .btn:focus, .imgbtn:focus, .xbtn:focus{
+      outline: 4px solid rgba(255,207,74,.55);
+      outline-offset: 3px;
     }
   </style>
 </head>
-
 <body>
+  <canvas id="confetti"></canvas>
 
-<div class="app">
+  <div class="app">
+    <header class="topbar" aria-label="Kopfbereich">
+      <div class="brand">
+        <div class="logo" title="Frau Anna" aria-label="Logo">
+          <img src="frau_anna.png" alt="Frau Anna Logo" onerror="this.style.display='none'" />
+        </div>
+        <div class="title">
+          <h1>Memory „Magst du Pizza?“</h1>
+          <div class="sub">Finde die Paare ✨ — dann antworte mit 😊/🙅‍♀️</div>
+        </div>
+      </div>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="logo"><img src="frau_anna.png"></div>
-      <div class="title">
-        <h1>Memory „Magst du Pizza?“</h1>
-        <div class="sub">Finde die Paare ✨ — dann antworte mit 😊 / 🙅‍♀️</div>
+      <div class="stats">
+        <div class="pill" id="movesPill">🧠 Züge: <span id="moves">0</span></div>
+        <div class="pill" id="pairsPill">🍀 Paare: <span id="pairs">0</span>/8</div>
+        <button class="btn btn-secondary" id="restartTop">🔄 Neues Spiel</button>
+      </div>
+    </header>
+
+    <main class="board-wrap" aria-label="Spielbrett">
+      <div class="board" id="board"></div>
+    </main>
+
+    <div class="foot">Tipp: Spiele im Querformat auf Handy/Tablet — dann ist alles schön groß 🙂</div>
+  </div>
+
+  <!-- Question overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Frage">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="label">✨ Frage</div>
+        <button class="xbtn" id="closeOverlay" aria-label="Schließen">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="bigpic">
+          <img id="bigImg" alt="Bild" />
+        </div>
+        <div class="question">
+          <div class="qtext">
+            <div class="line1" id="line1">Das ist ...</div>
+            <div class="line2" id="line2">Magst du ...?</div>
+          </div>
+          <div class="answers">
+            <button class="imgbtn" id="btnJa" aria-label="Ja">
+              <img src="ja.jpg" alt="Ja" />
+            </button>
+            <button class="imgbtn" id="btnNein" aria-label="Nein">
+              <img src="nein.jpg" alt="Nein" />
+            </button>
+          </div>
+          <div class="pill" style="justify-content:center; gap:10px; padding:10px 12px;">
+            🔊 <span style="font-family:'Nunito'; font-weight:900;">Höre zu und drücke dann Ja oder Nein</span>
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="stats">
-      <div class="pill">🧠 Züge: 0</div>
-      <div class="pill">🍀 Paare: 0 / 8</div>
-      <button class="btn btn-secondary">🔄 Neues Spiel</button>
+  <!-- Finish -->
+  <div class="finish" id="finish" role="dialog" aria-modal="true" aria-label="Ende">
+    <div class="finish-card">
+      <h2>Du bist super! 🎉</h2>
+      <p>Alle Paare gefunden — klasse gemacht!</p>
+      <div class="finish-actions">
+        <button class="btn btn-primary" id="restartEnd">✨ Neues Spiel</button>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main class="board-wrap">
-    <div class="board" id="board"></div>
-  </main>
+  <script>
+    // ====== DATA ======
+    const ITEMS = [
+      { key: 'pizza',  word: 'Pizza',  img: 'pizza.png',  audio: 'pizza.mp3',  q1: 'Das ist Pizza.',  q2: 'Magst du Pizza?' },
+      { key: 'banane', word: 'Banane', img: 'banane.png', audio: 'banane.mp3', q1: 'Das ist Banane.', q2: 'Magst du Banane?' },
+      { key: 'brot',   word: 'Brot',   img: 'brot.png',   audio: 'brot.mp3',   q1: 'Das ist Brot.',   q2: 'Magst du Brot?' },
+      { key: 'kuchen', word: 'Kuchen', img: 'kuchen.png', audio: 'kuchen.mp3', q1: 'Das ist Kuchen.', q2: 'Magst du Kuchen?' },
+      { key: 'eis',    word: 'Eis',    img: 'eis.png',    audio: 'eis.mp3',    q1: 'Das ist Eis.',    q2: 'Magst du Eis?' },
+      { key: 'joghurt',word: 'Joghurt',img: 'joghurt.png',audio: 'joghurt.mp3',q1: 'Das ist Joghurt.',q2: 'Magst du Joghurt?' },
+      { key: 'salat',  word: 'Salat',  img: 'salat.png',  audio: 'salat.mp3',  q1: 'Das ist Salat.',  q2: 'Magst du Salat?' },
+      { key: 'kaese',  word: 'Käse',   img: 'kaese.png',  audio: 'kaese.mp3',  q1: 'Das ist Käse.',   q2: 'Magst du Käse?' },
+    ];
 
-</div>
+    // ====== STATE ======
+    let deck = [];
+    let first = null;
+    let second = null;
+    let lock = false;
+    let moves = 0;
+    let matchedPairs = 0;
 
-<script>
-  const items = ['pizza','banane','brot','kuchen','eis','joghurt','salat','kaese'];
-  const board = document.getElementById('board');
+    // overlay queue: we show question after each matched pair
+    let pendingQuestionItem = null;
 
-  const deck = [...items, ...items].sort(() => Math.random() - 0.5);
+    const board = document.getElementById('board');
+    const overlay = document.getElementById('overlay');
+    const finish = document.getElementById('finish');
 
-  deck.forEach(name => {
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML = `
-      <div class="card-inner">
-        <div class="card-face back"><span>🍕</span></div>
-        <div class="card-face front"><img src="${name}.png"></div>
-      </div>`;
-    card.onclick = () => card.classList.toggle('flipped');
-    board.appendChild(card);
-  });
-</script>
+    const bigImg = document.getElementById('bigImg');
+    const line1 = document.getElementById('line1');
+    const line2 = document.getElementById('line2');
 
+    const movesEl = document.getElementById('moves');
+    const pairsEl = document.getElementById('pairs');
+
+    const restartTop = document.getElementById('restartTop');
+    const restartEnd = document.getElementById('restartEnd');
+
+    const btnJa = document.getElementById('btnJa');
+    const btnNein = document.getElementById('btnNein');
+    const closeOverlay = document.getElementById('closeOverlay');
+
+    // ====== HELPERS ======
+    function shuffle(arr){
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function safePlay(audioUrl){
+      // Create fresh Audio each time to avoid "stuck" states
+      return new Promise((resolve) => {
+        const a = new Audio(audioUrl);
+        a.preload = 'auto';
+        a.onended = () => resolve();
+        a.onerror = () => resolve();
+        // On some mobile browsers playback requires user gesture;
+        // here it is called right after a match (which is a gesture), usually OK.
+        a.play().catch(() => resolve());
+      });
+    }
+
+    function updateHUD(){
+      movesEl.textContent = String(moves);
+      pairsEl.textContent = String(matchedPairs);
+    }
+
+    function makeCard(item, uid){
+      const card = document.createElement('button');
+      card.className = 'card';
+      card.type = 'button';
+      card.setAttribute('aria-label', `Karte ${item.word}`);
+      card.dataset.key = item.key;
+      card.dataset.uid = uid;
+
+      const inner = document.createElement('div');
+      inner.className = 'card-inner';
+
+      const back = document.createElement('div');
+      back.className = 'card-face back';
+      back.innerHTML = `<div class="badge"><span>🍕</span></div>`;
+
+      const front = document.createElement('div');
+      front.className = 'card-face front';
+      const img = document.createElement('img');
+      img.src = item.img;
+      img.alt = item.word;
+      img.loading = 'eager';
+      front.appendChild(img);
+
+      inner.appendChild(back);
+      inner.appendChild(front);
+      card.appendChild(inner);
+
+      card.addEventListener('click', () => onCardClick(card, item));
+      return card;
+    }
+
+    function onCardClick(card, item){
+      if(lock) return;
+      if(card.classList.contains('matched')) return;
+      if(card === first) return;
+
+      card.classList.add('flipped');
+
+      if(!first){
+        first = card;
+        return;
+      }
+
+      second = card;
+      lock = true;
+      moves++;
+      updateHUD();
+
+      const isMatch = first.dataset.key === second.dataset.key;
+      if(isMatch){
+        // mark matched
+        first.classList.add('matched');
+        second.classList.add('matched');
+
+        matchedPairs++;
+        updateHUD();
+
+        // ask question about this item
+        pendingQuestionItem = item;
+
+        // reset selection first to allow continued play after overlay
+        first = null;
+        second = null;
+
+        // small delay for a nicer feel
+        setTimeout(async () => {
+          lock = true;
+          await showQuestion(pendingQuestionItem);
+          pendingQuestionItem = null;
+
+          // If game finished, show finish after answering
+          if(matchedPairs === ITEMS.length){
+            startConfetti(2200);
+            finish.classList.add('show');
+          } else {
+            lock = false;
+          }
+        }, 260);
+
+      } else {
+        // flip back
+        setTimeout(() => {
+          first.classList.remove('flipped');
+          second.classList.remove('flipped');
+          first = null;
+          second = null;
+          lock = false;
+        }, 640);
+      }
+    }
+
+    async function showQuestion(item){
+      lock = true;
+
+      // Fill modal
+      bigImg.src = item.img;
+      bigImg.alt = item.word;
+      line1.textContent = item.q1;
+      line2.textContent = item.q2;
+
+      overlay.classList.add('show');
+
+      // Play audio
+      await safePlay(item.audio);
+
+      // Wait for user answer (ja/nein)
+      await waitForAnswer();
+
+      overlay.classList.remove('show');
+    }
+
+    function waitForAnswer(){
+      return new Promise((resolve) => {
+        const done = () => {
+          btnJa.removeEventListener('click', onJa);
+          btnNein.removeEventListener('click', onNein);
+          closeOverlay.removeEventListener('click', onClose);
+          overlay.removeEventListener('click', onBackdrop);
+          resolve();
+        };
+        const onJa = (e) => { e.stopPropagation(); done(); };
+        const onNein = (e) => { e.stopPropagation(); done(); };
+        const onClose = (e) => { e.stopPropagation(); done(); };
+        const onBackdrop = (e) => {
+          // click outside modal closes too
+          if(e.target === overlay) done();
+        };
+
+        btnJa.addEventListener('click', onJa, { once:true });
+        btnNein.addEventListener('click', onNein, { once:true });
+        closeOverlay.addEventListener('click', onClose, { once:true });
+        overlay.addEventListener('click', onBackdrop);
+      });
+    }
+
+    function resetGame(){
+      // stop overlays
+      overlay.classList.remove('show');
+      finish.classList.remove('show');
+      stopConfetti();
+
+      board.innerHTML = '';
+      deck = [];
+      first = null;
+      second = null;
+      lock = false;
+      moves = 0;
+      matchedPairs = 0;
+      updateHUD();
+
+      // Build deck (2 cards per item)
+      const temp = [];
+      let uid = 0;
+      for(const it of ITEMS){
+        temp.push({ ...it, uid: ++uid });
+        temp.push({ ...it, uid: ++uid });
+      }
+      shuffle(temp);
+      deck = temp;
+
+      // Render
+      for(const it of deck){
+        board.appendChild(makeCard(it, it.uid));
+      }
+    }
+
+    // ====== Confetti (simple & lightweight) ======
+    const conf = document.getElementById('confetti');
+    const cctx = conf.getContext('2d');
+    let confettiRunning = false;
+    let confettiPieces = [];
+    let confettiRAF = 0;
+    let confettiStopTimer = 0;
+
+    function resizeConf(){
+      const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      conf.width = Math.floor(window.innerWidth * dpr);
+      conf.height = Math.floor(window.innerHeight * dpr);
+      conf.style.width = window.innerWidth + 'px';
+      conf.style.height = window.innerHeight + 'px';
+      cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function startConfetti(ms = 2000){
+      stopConfetti();
+      resizeConf();
+      window.addEventListener('resize', resizeConf);
+
+      conf.style.display = 'block';
+      confettiRunning = true;
+
+      const colors = ['#ff4d6d', '#4d7cff', '#2dd4bf', '#ffcf4a', '#a855f7', '#22c55e'];
+      confettiPieces = Array.from({length: 140}, () => ({
+        x: Math.random() * window.innerWidth,
+        y: -20 - Math.random() * window.innerHeight * 0.5,
+        w: 6 + Math.random() * 8,
+        h: 8 + Math.random() * 14,
+        vx: -1.8 + Math.random() * 3.6,
+        vy: 2.6 + Math.random() * 5.2,
+        rot: Math.random() * Math.PI,
+        vr: -0.18 + Math.random() * 0.36,
+        col: colors[(Math.random() * colors.length) | 0],
+        alpha: 0.7 + Math.random() * 0.3,
+      }));
+
+      const tick = () => {
+        if(!confettiRunning) return;
+        cctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for(const p of confettiPieces){
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          p.vy += 0.02; // gravity
+
+          if(p.y > window.innerHeight + 40){
+            p.y = -20;
+            p.x = Math.random() * window.innerWidth;
+            p.vy = 2.6 + Math.random() * 5.2;
+          }
+          if(p.x < -40) p.x = window.innerWidth + 40;
+          if(p.x > window.innerWidth + 40) p.x = -40;
+
+          cctx.save();
+          cctx.globalAlpha = p.alpha;
+          cctx.translate(p.x, p.y);
+          cctx.rotate(p.rot);
+          cctx.fillStyle = p.col;
+          cctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          cctx.restore();
+        }
+        confettiRAF = requestAnimationFrame(tick);
+      };
+
+      confettiRAF = requestAnimationFrame(tick);
+      confettiStopTimer = window.setTimeout(() => stopConfetti(), ms);
+    }
+
+    function stopConfetti(){
+      confettiRunning = false;
+      window.removeEventListener('resize', resizeConf);
+      if(confettiRAF) cancelAnimationFrame(confettiRAF);
+      if(confettiStopTimer) clearTimeout(confettiStopTimer);
+      cctx.clearRect(0, 0, conf.width, conf.height);
+      conf.style.display = 'none';
+    }
+
+    // ====== WIRING ======
+    restartTop.addEventListener('click', () => resetGame());
+    restartEnd.addEventListener('click', () => resetGame());
+
+    // Start
+    resetGame();
+
+    // Small UX: prevent accidental scroll bounce when tapping rapidly
+    document.addEventListener('touchmove', (e) => {
+      // allow normal scroll if overlay/finish is open
+      if(overlay.classList.contains('show') || finish.classList.contains('show')) return;
+    }, { passive: true });
+  </script>
 </body>
 </html>
