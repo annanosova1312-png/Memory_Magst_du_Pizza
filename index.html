@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory „Magst du Pizza?“</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --card-radius: 18px;
+      --shadow: 0 14px 35px rgba(0,0,0,.18);
+      --shadow-soft: 0 10px 24px rgba(0,0,0,.12);
+      --glass: rgba(255,255,255,.78);
+      --glass2: rgba(255,255,255,.55);
+      --ink: #1f2a44;
+      --accent: #ff4d6d;
+      --accent2: #4d7cff;
+      --accent3: #2dd4bf;
+      --gold: #ffcf4a;
+    }
+
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+
+    body{
+      margin:0;
+      font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+        radial-gradient(1200px 800px at 80% 90%, rgba(255,255,255,.35), rgba(255,255,255,0) 55%),
+        url('fon.png') center/cover no-repeat fixed;
+      overflow-x:hidden;
+    }
+
+    .app{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      padding: clamp(14px, 2.4vw, 26px);
+      gap: 14px;
+    }
+
+    /* ---------- TOPBAR ---------- */
+
+    .topbar{
+      width:min(1100px, 100%);
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      padding:12px 14px;
+      background: linear-gradient(180deg, var(--glass), var(--glass2));
+      border-radius:22px;
+      box-shadow:var(--shadow-soft);
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .logo{
+      width:60px;
+      height:60px;
+      border-radius:16px;
+      background:#fff;
+      display:grid;
+      place-items:center;
+    }
+
+    .logo img{ width:90%; height:90%; object-fit:contain; }
+
+    .title h1{
+      margin:0;
+      font-size: clamp(22px, 3vw, 34px);
+    }
+
+    .title .sub{
+      font-family:Nunito;
+      font-weight:800;
+      font-size:14px;
+    }
+
+    .stats{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      background:#fff;
+      font-family:Nunito;
+      font-weight:900;
+      box-shadow:var(--shadow-soft);
+    }
+
+    .btn{
+      border:none;
+      border-radius:16px;
+      padding:10px 14px;
+      font-family:Baloo 2;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:var(--shadow-soft);
+    }
+
+    .btn-secondary{
+      background: linear-gradient(135deg, var(--accent2), #7b61ff);
+      color:white;
+    }
+
+    /* ---------- BOARD ---------- */
+
+    .board-wrap{
+      width:min(1100px, 100%);
+      margin:0 auto;
+      background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.62));
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding: clamp(8px, 1.4vw, 14px);
+
+      /* ✅ ВАЖНОЕ ИСПРАВЛЕНИЕ */
+      flex:1;
+      min-height:0;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .board{
+      width:100%;
+      height:100%;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap: clamp(6px, 1vw, 10px);
+    }
+
+    @media (max-width:720px){
+      .board{ grid-template-columns:repeat(3,1fr); }
+    }
+    @media (max-width:420px){
+      .board{ grid-template-columns:repeat(2,1fr); }
+    }
+
+    /* ---------- CARD ---------- */
+
+    .card{
+      aspect-ratio:1/1;
+      perspective:900px;
+      cursor:pointer;
+    }
+
+    .card-inner{
+      position:relative;
+      width:100%;
+      height:100%;
+      transform-style:preserve-3d;
+      transition:transform .45s;
+    }
+
+    .card.flipped .card-inner{
+      transform:rotateY(180deg);
+    }
+
+    .card-face{
+      position:absolute;
+      inset:0;
+      border-radius:18px;
+      backface-visibility:hidden;
+      display:grid;
+      place-items:center;
+    }
+
+    .back{
+      background:linear-gradient(135deg,#ff4d6d,#4d7cff);
+    }
+
+    .back span{
+      font-size:40px;
+    }
+
+    .front{
+      transform:rotateY(180deg);
+      background:#fff;
+    }
+
+    .front img{
+      width:80%;
+      height:80%;
+      object-fit:contain;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo"><img src="frau_anna.png"></div>
+      <div class="title">
+        <h1>Memory „Magst du Pizza?“</h1>
+        <div class="sub">Finde die Paare ✨ — dann antworte mit 😊 / 🙅‍♀️</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="pill">🧠 Züge: 0</div>
+      <div class="pill">🍀 Paare: 0 / 8</div>
+      <button class="btn btn-secondary">🔄 Neues Spiel</button>
+    </div>
+  </header>
+
+  <main class="board-wrap">
+    <div class="board" id="board"></div>
+  </main>
+
+</div>
+
+<script>
+  const items = ['pizza','banane','brot','kuchen','eis','joghurt','salat','kaese'];
+  const board = document.getElementById('board');
+
+  const deck = [...items, ...items].sort(() => Math.random() - 0.5);
+
+  deck.forEach(name => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-inner">
+        <div class="card-face back"><span>🍕</span></div>
+        <div class="card-face front"><img src="${name}.png"></div>
+      </div>`;
+    card.onclick = () => card.classList.toggle('flipped');
+    board.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
